@@ -3,18 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>US Consumer Shopping Survey</title>
+  <title>2026 US Consumer Rewards Survey</title>
   <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-dark: #4338ca;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --bg-grad-1: #eef2ff;
+      --bg-grad-2: #f0fdf4;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: #f3f5f9;
-      color: #1f2937;
+      background: linear-gradient(135deg, var(--bg-grad-1) 0%, #f8fafc 50%, var(--bg-grad-2) 100%);
+      color: var(--text-main);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -22,234 +34,297 @@
       padding: 16px;
     }
 
-    .card {
-      background: #ffffff;
+    .wrapper {
       width: 100%;
       max-width: 440px;
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      padding: 24px 20px;
-      text-align: center;
     }
 
-    .badge {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      font-size: 12px;
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.09);
+      overflow: hidden;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
+      color: #ffffff;
+      padding: 24px 22px 22px;
+      text-align: center;
+      position: relative;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #e0e7ff;
+      font-size: 11px;
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
     }
 
-    h1 {
-      font-size: 21px;
-      line-height: 1.3;
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #34d399;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px #34d399;
+    }
+
+    .hero-banner h1 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.25;
       margin-bottom: 8px;
-      color: #111827;
+      letter-spacing: -0.3px;
     }
 
-    .subtitle {
-      font-size: 14px;
-      color: #6b7280;
-      margin-bottom: 20px;
-      line-height: 1.4;
+    .hero-banner p {
+      font-size: 13.5px;
+      color: #c7d2fe;
+      line-height: 1.45;
     }
 
-    .progress-wrap {
-      background: #e5e7eb;
-      border-radius: 999px;
+    .body-content {
+      padding: 22px 20px 24px;
+    }
+
+    /* Step Tracker */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-pct {
+      color: var(--primary);
+    }
+
+    .progress-track {
+      background: #e2e8f0;
       height: 8px;
-      width: 100%;
+      border-radius: 999px;
       overflow: hidden;
       margin-bottom: 22px;
     }
 
-    .progress-bar {
-      background: #10b981;
+    .progress-fill {
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
       height: 100%;
       width: 25%;
-      transition: width 0.3s ease;
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
+    /* Steps */
     .step {
       display: none;
     }
 
     .step.active {
       display: block;
-      animation: fadeIn 0.25s ease;
+      animation: slideUp 0.3s ease forwards;
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .step-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: #6b7280;
-      text-transform: uppercase;
-      margin-bottom: 6px;
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .question {
-      font-size: 17px;
-      font-weight: 700;
-      color: #111827;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
       margin-bottom: 16px;
+      line-height: 1.35;
+      text-align: left;
     }
 
-    .btn-option {
-      display: block;
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       width: 100%;
-      background: #f9fafb;
-      border: 1.5px solid #d1d5db;
-      color: #111827;
-      font-size: 15px;
-      font-weight: 600;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
       padding: 14px 16px;
-      border-radius: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
       cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: #eef2ff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.1);
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: #ecfdf5;
+    }
+
+    .option-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .option-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .radio-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      color: transparent;
+      flex-shrink: 0;
       transition: all 0.15s ease;
     }
 
-    .btn-option:hover,
-    .btn-option:active {
-      background: #ecfdf5;
-      border-color: #10b981;
-      color: #065f46;
+    .option-btn:hover .radio-circle {
+      border-color: var(--primary);
     }
 
-    .cta-box {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      padding: 18px 14px;
-      margin-bottom: 16px;
+    .option-btn.selected .radio-circle {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
-    .cta-box h2 {
-      font-size: 19px;
+    /* Verifying Loader */
+    .loader-box {
+      text-align: center;
+      padding: 24px 10px;
+    }
+
+    .spinner {
+      width: 46px;
+      height: 46px;
+      border: 4px solid #e2e8f0;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .loader-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .loader-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* Final CTA */
+    .result-card {
+      background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+      border: 1.5px solid #bbf7d0;
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .check-badge {
+      width: 48px;
+      height: 48px;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 auto 12px;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    .result-card h2 {
+      font-size: 20px;
+      font-weight: 800;
       color: #065f46;
       margin-bottom: 8px;
     }
 
-    .cta-box p {
+    .result-card p {
       font-size: 14px;
-      color: #374151;
-      line-height: 1.45;
+      color: #334155;
+      line-height: 1.5;
     }
 
-    .btn-cta {
-      display: block;
-      width: 100%;
-      background: #10b981;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 700;
-      padding: 15px 18px;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-      transition: background 0.15s ease;
-    }
-
-    .btn-cta:hover {
-      background: #059669;
-    }
-
-    .footer-note {
+    .perk-list {
+      text-align: left;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 14px;
       margin-top: 14px;
-      font-size: 12px;
-      color: #6b7280;
+      font-size: 13px;
+      color: #1e293b;
     }
 
-    .disclaimer {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid #f3f4f6;
-      font-size: 11px;
-      color: #9ca3af;
-      line-height: 1.4;
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <div class="badge">2026 US Consumer Poll</div>
-    <h1>Quick 3-Question Shopping Survey</h1>
-    <p class="subtitle">Share your shopping preferences below to unlock today's featured US promotional entry.</p>
-
-    <div class="progress-wrap">
-      <div class="progress-bar" id="progressBar"></div>
-    </div>
-
-    <!-- Question 1 -->
-    <div class="step active" id="step1">
-      <div class="step-label">Question 1 of 3</div>
-      <div class="question">How often do you shop online?</div>
-      <button type="button" class="btn-option" data-next="2" data-progress="50">Multiple times a week</button>
-      <button type="button" class="btn-option" data-next="2" data-progress="50">A few times a month</button>
-      <button type="button" class="btn-option" data-next="2" data-progress="50">Occasionally / Holidays</button>
-    </div>
-
-    <!-- Question 2 -->
-    <div class="step" id="step2">
-      <div class="step-label">Question 2 of 3</div>
-      <div class="question">Which category do you spend the most on?</div>
-      <button type="button" class="btn-option" data-next="3" data-progress="75">Groceries &amp; Household Essentials</button>
-      <button type="button" class="btn-option" data-next="3" data-progress="75">Electronics &amp; Tech</button>
-      <button type="button" class="btn-option" data-next="3" data-progress="75">Clothing &amp; Everyday Deals</button>
-    </div>
-
-    <!-- Question 3 -->
-    <div class="step" id="step3">
-      <div class="step-label">Question 3 of 3</div>
-      <div class="question">Do you currently reside in the United States?</div>
-      <button type="button" class="btn-option" data-next="4" data-progress="100">Yes, I live in the US</button>
-      <button type="button" class="btn-option" data-next="4" data-progress="100">Visiting / Other</button>
-    </div>
-
-    <!-- Final CTA -->
-    <div class="step" id="step4">
-      <div class="cta-box">
-        <h2>Survey Complete — Thank You!</h2>
-        <p>Based on your responses, you are eligible to continue to today's featured <strong>US Sweepstakes Entry</strong>. Tap below to proceed.</p>
-      </div>
-      <a href="https://n2nt4.bemobtrcks.com/click" class="btn-cta">Continue to Featured Offer &rarr;</a>
-      <div class="footer-note">No purchase required &bull; Takes less than 30 seconds</div>
-    </div>
-
-    <div class="disclaimer">
-      Independent consumer survey page. Promotional offers and sweepstakes availability vary by location and eligibility requirements.
-    </div>
-  </div>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      const buttons = document.querySelectorAll(".btn-option");
-      const steps = document.querySelectorAll(".step");
-      const progressBar = document.getElementById("progressBar");
-
-      buttons.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const nextStepId = "step" + btn.getAttribute("data-next");
-          const nextProgress = btn.getAttribute("data-progress") + "%";
-
-          steps.forEach(function (step) {
-            step.classList.remove("active");
-          });
-
-          const target = document.getElementById(nextStepId);
-          if (target) {
-            target.classList.add("active");
-          }
-
-          if (progressBar) {
-            progressBar.style.width = nextProgress
+    .perk-item {
+      display: flex;
+      align-items: center;
+      gap: 8
