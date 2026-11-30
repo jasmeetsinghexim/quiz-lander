@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>UK Fitness Plan Assessment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>US Consumer Shopping Survey</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,153 +11,180 @@
       padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
+
     body {
-      background-color: #f3f6f9;
-      color: #1a202c;
+      background-color: #f3f5f9;
+      color: #1f2937;
       display: flex;
       justify-content: center;
-      align-items: flex-start;
+      align-items: center;
       min-height: 100vh;
-      padding: 14px;
+      padding: 16px;
     }
+
     .card {
-      position: relative;
-      z-index: 1;
       background: #ffffff;
       width: 100%;
       max-width: 440px;
       border-radius: 14px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-      padding: 20px 18px;
-      border-top: 5px solid #16a34a;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      padding: 24px 20px;
+      text-align: center;
     }
+
     .badge {
       display: inline-block;
-      background: #dcfce7;
-      color: #15803d;
+      background: #e0f2fe;
+      color: #0369a1;
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
     }
+
     h1 {
       font-size: 21px;
-      line-height: 1.28;
-      font-weight: 800;
-      color: #111827;
+      line-height: 1.3;
       margin-bottom: 8px;
+      color: #111827;
     }
-    .subtext {
+
+    .subtitle {
       font-size: 14px;
-      color: #4b5563;
+      color: #6b7280;
+      margin-bottom: 20px;
       line-height: 1.4;
-      margin-bottom: 16px;
     }
+
     .progress-wrap {
       background: #e5e7eb;
-      height: 7px;
       border-radius: 999px;
+      height: 8px;
+      width: 100%;
       overflow: hidden;
-      margin-bottom: 18px;
+      margin-bottom: 22px;
     }
+
     .progress-bar {
-      background: #16a34a;
+      background: #10b981;
       height: 100%;
-      width: 33%;
-      transition: width 0.25s ease;
+      width: 25%;
+      transition: width 0.3s ease;
     }
+
     .step {
       display: none;
     }
+
     .step.active {
       display: block;
+      animation: fadeIn 0.25s ease;
     }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .step-label {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       color: #6b7280;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
       margin-bottom: 6px;
     }
+
     .question {
       font-size: 17px;
       font-weight: 700;
       color: #111827;
-      margin-bottom: 14px;
-      line-height: 1.35;
+      margin-bottom: 16px;
     }
+
     .btn-option {
-      position: relative;
-      z-index: 2;
-      pointer-events: auto;
       display: block;
       width: 100%;
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      color: #0f172a;
-      font-size: 16px;
-      font-weight: 700;
+      background: #f9fafb;
+      border: 1.5px solid #d1d5db;
+      color: #111827;
+      font-size: 15px;
+      font-weight: 600;
       padding: 14px 16px;
       border-radius: 10px;
       margin-bottom: 10px;
       cursor: pointer;
-      text-align: center;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
     }
+
     .btn-option:hover,
-    .btn-option:focus-visible {
-      background: #16a34a;
-      border-color: #16a34a;
-      color: #ffffff;
-      outline: none;
+    .btn-option:active {
+      background: #ecfdf5;
+      border-color: #10b981;
+      color: #065f46;
     }
+
     .cta-box {
       background: #f0fdf4;
       border: 1px solid #bbf7d0;
       border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 14px;
+      padding: 18px 14px;
+      margin-bottom: 16px;
     }
+
     .cta-box h2 {
-      font-size: 18px;
-      color: #15803d;
-      margin-bottom: 6px;
+      font-size: 19px;
+      color: #065f46;
+      margin-bottom: 8px;
     }
+
     .cta-box p {
-      font-size: 13.5px;
+      font-size: 14px;
       color: #374151;
-      line-height: 1.4;
+      line-height: 1.45;
     }
+
     .btn-cta {
       display: block;
       width: 100%;
-      background: #16a34a;
+      background: #10b981;
       color: #ffffff;
       text-decoration: none;
-      font-size: 17px;
-      font-weight: 800;
-      padding: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 15px 18px;
       border-radius: 10px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+      transition: background 0.15s ease;
     }
+
+    .btn-cta:hover {
+      background: #059669;
+    }
+
     .footer-note {
       margin-top: 14px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .disclaimer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #f3f4f6;
       font-size: 11px;
       color: #9ca3af;
-      text-align: center;
-      line-height: 1.35;
+      line-height: 1.4;
     }
   </style>
 </head>
 <body>
-
   <div class="card">
-    <div class="badge">UK Android Exclusive &bull; Free Access</div>
-    <h1>Get Your Free Personalized AI Fitness &amp; Workout Plan</h1>
-    <p class="subtext">Answer 3 quick questions below to unlock instant access to adaptive home &amp; gym workouts tailored to your body.</p>
+    <div class="badge">2026 US Consumer Poll</div>
+    <h1>Quick 3-Question Shopping Survey</h1>
+    <p class="subtitle">Share your shopping preferences below to unlock today's featured US promotional entry.</p>
 
     <div class="progress-wrap">
       <div class="progress-bar" id="progressBar"></div>
@@ -166,67 +193,63 @@
     <!-- Question 1 -->
     <div class="step active" id="step1">
       <div class="step-label">Question 1 of 3</div>
-      <div class="question">Are you currently based in the UK and using an Android device?</div>
-      <button type="button" class="btn-option" data-next="2" data-progress="66">Yes, I am in the UK</button>
-      <button type="button" class="btn-option" data-next="2" data-progress="66">Yes (Mobile Data / Wi-Fi)</button>
+      <div class="question">How often do you shop online?</div>
+      <button type="button" class="btn-option" data-next="2" data-progress="50">Multiple times a week</button>
+      <button type="button" class="btn-option" data-next="2" data-progress="50">A few times a month</button>
+      <button type="button" class="btn-option" data-next="2" data-progress="50">Occasionally / Holidays</button>
     </div>
 
     <!-- Question 2 -->
     <div class="step" id="step2">
       <div class="step-label">Question 2 of 3</div>
-      <div class="question">What is your #1 fitness goal right now?</div>
-      <button type="button" class="btn-option" data-next="3" data-progress="100">Lose Weight &amp; Burn Fat</button>
-      <button type="button" class="btn-option" data-next="3" data-progress="100">Build Lean Muscle &amp; Strength</button>
-      <button type="button" class="btn-option" data-next="3" data-progress="100">Stay Active &amp; Boost Energy</button>
+      <div class="question">Which category do you spend the most on?</div>
+      <button type="button" class="btn-option" data-next="3" data-progress="75">Groceries &amp; Household Essentials</button>
+      <button type="button" class="btn-option" data-next="3" data-progress="75">Electronics &amp; Tech</button>
+      <button type="button" class="btn-option" data-next="3" data-progress="75">Clothing &amp; Everyday Deals</button>
     </div>
 
     <!-- Question 3 -->
     <div class="step" id="step3">
       <div class="step-label">Question 3 of 3</div>
-      <div class="question">Where do you prefer to work out?</div>
-      <button type="button" class="btn-option" data-next="4" data-progress="100">At Home (No Equipment Needed)</button>
-      <button type="button" class="btn-option" data-next="4" data-progress="100">At the Gym / Outdoors</button>
+      <div class="question">Do you currently reside in the United States?</div>
+      <button type="button" class="btn-option" data-next="4" data-progress="100">Yes, I live in the US</button>
+      <button type="button" class="btn-option" data-next="4" data-progress="100">Visiting / Other</button>
     </div>
 
     <!-- Final CTA -->
     <div class="step" id="step4">
       <div class="cta-box">
-        <h2>Your Custom Plan Is Ready!</h2>
-        <p>You qualify for free registration on <strong>Veyr Fitness Intelligence</strong>. Tap below to create your free account and start immediately.</p>
+        <h2>Survey Complete — Thank You!</h2>
+        <p>Based on your responses, you are eligible to continue to today's featured <strong>US Sweepstakes Entry</strong>. Tap below to proceed.</p>
       </div>
-      <a href="https://n2nt4.bemobtrcks.com/click" class="btn-cta">Register Free &amp; Access Plan &rarr;</a>
+      <a href="https://n2nt4.bemobtrcks.com/click" class="btn-cta">Continue to Featured Offer &rarr;</a>
+      <div class="footer-note">No purchase required &bull; Takes less than 30 seconds</div>
     </div>
 
-    <div class="footer-note">
-      100% Free Registration &bull; Takes less than 30 seconds on mobile.
+    <div class="disclaimer">
+      Independent consumer survey page. Promotional offers and sweepstakes availability vary by location and eligibility requirements.
     </div>
   </div>
 
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      var buttons = document.querySelectorAll(".btn-option");
-      var progressBar = document.getElementById("progressBar");
+      const buttons = document.querySelectorAll(".btn-option");
+      const steps = document.querySelectorAll(".step");
+      const progressBar = document.getElementById("progressBar");
 
       buttons.forEach(function (btn) {
         btn.addEventListener("click", function () {
-          var nextStepId = "step" + btn.getAttribute("data-next");
-          var progressVal = btn.getAttribute("data-progress");
+          const nextStepId = "step" + btn.getAttribute("data-next");
+          const nextProgress = btn.getAttribute("data-progress") + "%";
 
-          document.querySelectorAll(".step").forEach(function (stepEl) {
-            stepEl.classList.remove("active");
+          steps.forEach(function (step) {
+            step.classList.remove("active");
           });
 
-          var targetStep = document.getElementById(nextStepId);
-          if (targetStep) {
-            targetStep.classList.add("active");
+          const target = document.getElementById(nextStepId);
+          if (target) {
+            target.classList.add("active");
           }
-          if (progressBar && progressVal) {
-            progressBar.style.width = progressVal + "%";
-          }
-        });
-      });
-    });
-  </script>
 
-</body>
-</html>
+          if (progressBar) {
+            progressBar.style.width = nextProgress
